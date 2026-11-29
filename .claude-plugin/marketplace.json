@@ -1,0 +1,12 @@
+{
+  "name": "team8",
+  "description": "Skills by Team8",
+  "owner": { "name": "Team8" },
+  "plugins": [
+    {
+      "name": "prompt-to-ship",
+      "source": "./",
+      "description": "Turn a rough request into a plan, design options, review, security check and safe shipping."
+    }
+  ]
+}
