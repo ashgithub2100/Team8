@@ -50,8 +50,16 @@ class PackTest(unittest.TestCase):
 
     def test_marketplace_lists_plugin(self):
         market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
-        self.assertEqual([p["name"] for p in market["plugins"]], [SKILL_DIR.name])
-        self.assertIn(f"{SKILL_DIR.name}@{market['name']}", read(ROOT / "README.md"))
+        self.assertEqual([p["name"] for p in market["plugins"]], [SKILL_DIR.name, "token-saver"])
+        for plugin in market["plugins"]:
+            self.assertIn(f"{plugin['name']}@{market['name']}", read(ROOT / "README.md"))
+
+    def test_saver_is_small_and_skips_building(self):
+        saver = ROOT / "token-saver" / "skills" / "token-saver" / "SKILL.md"
+        self.assertLessEqual(tokens(saver), 160)
+        self.assertIn("do NOT apply while", read(saver))
+        self.assertIn(f"the {SKILL_DIR.name} skill", read(saver))
+        self.assertIn("replaces any brevity or token-saving rule", read(ROUTER))
 
     def test_startup_reminder(self):
         hooks = json.loads(read(ROOT / "hooks" / "hooks.json"))["hooks"]

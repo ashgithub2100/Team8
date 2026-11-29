@@ -1,0 +1,7 @@
+{
+  "name": "token-saver",
+  "version": "0.1.0",
+  "description": "Shorter replies in ordinary chat. Stays out of the way when you build.",
+  "author": { "name": "Team8" },
+  "license": "MIT"
+}

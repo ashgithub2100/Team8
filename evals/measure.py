@@ -32,8 +32,8 @@ def turn(text, cwd, plugin, model, session):
     cmd = [shutil.which("claude"), "-p", "--model", model, "--output-format", "stream-json",
            "--verbose", "--setting-sources", "project", "--strict-mcp-config",
            "--tools", "Skill,Read", "--allowedTools", "Skill,Read"]
-    if plugin:
-        cmd += ["--plugin-dir", str(plugin)]
+    for path in plugin or []:
+        cmd += ["--plugin-dir", str(path)]
     if session:
         cmd += ["--resume", session]
     done = subprocess.run(cmd, input=text, cwd=cwd, capture_output=True,
@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--arms", nargs="+", default=["without", "with"], choices=["without", "with"])
     parser.add_argument("--ids", nargs="+", type=int)
-    parser.add_argument("--plugin", default=str(ROOT))
+    parser.add_argument("--plugin", nargs="+", default=[str(ROOT), str(ROOT / "token-saver")])
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--parallel", type=int, default=4)
     args = parser.parse_args()
