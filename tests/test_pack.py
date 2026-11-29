@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "prompt-to-ship"
 ROUTER = SKILL_DIR / "SKILL.md"
-STAGES = ["plan", "design", "review", "security", "ship"]
+STAGES = ["investigate", "plan", "design", "review", "qa", "security", "privacy", "ship"]
 
 
 def read(path):
@@ -30,7 +30,8 @@ class PackTest(unittest.TestCase):
         self.assertTrue(0 < len(fields["description"]) <= 1024)
 
     def test_stage_links_match_files(self):
-        linked = set(re.findall(r"stages/(\w+)\.md", read(ROUTER)))
+        names = re.search(r"Names: ([\w, ]+)\.", read(ROUTER))
+        linked = set(names.group(1).split(", "))
         present = {p.stem for p in (SKILL_DIR / "stages").glob("*.md")}
         self.assertEqual(linked, set(STAGES))
         self.assertEqual(present, set(STAGES))

@@ -1,6 +1,6 @@
 # prompt-to-ship
 
-Type one rough sentence and get a short plan, design options to pick from, review, a security check and careful shipping.
+For people building websites and apps by describing what they want. It plans, designs, writes code with common breach gaps closed from the start, tests, checks security and privacy, and ships carefully.
 
 ## Install
 
@@ -35,7 +35,7 @@ Type these in the chat, one at a time:
 
 1. Create a Project.
 2. Paste the contents of `SKILL.md` into the Project instructions.
-3. Upload the five files in `stages/` to the Project.
+3. Upload the eight files in `stages/` to the Project.
 
 ### Antigravity
 
@@ -58,17 +58,25 @@ You should get your goal restated, the stages it will run and a few questions wi
 
 ## What it does
 
+**While it writes code**, it keeps secrets out of the browser, checks who owns what, turns on database access rules, guards against injected input, limits login attempts and trusts the server for prices. It tells you what it added.
+
 | Stage | You get |
 |---|---|
+| Investigate | the cause of a bug before any fix |
 | Plan | up to 5 questions, a short plan, a project card for your next chat |
 | Design | up to 3 text layouts, a detailed mockup of your pick, an optional page to share |
 | Review | a verdict, problems by severity, and what was not checked |
-| Security | the same, for security; runs on its own for risky work |
-| Ship | tests, a summary, and your approval before anything happens |
+| Test | your main user flows tried, including the awkward cases |
+| Security | ten common breach areas checked; runs on its own for risky work |
+| Privacy | what you store about people, how to delete it, a draft notice |
+| Ship | tests, a go-live checklist, and your approval before anything happens |
 
 ## Limits
 
-- **Token savings are not measured yet.** No savings are claimed. See `evals/prompts.md`.
+- **It has not been shown to save tokens.** See [the measurement](evals/results.md). No savings are claimed.
+- **The app decides whether to load it, and sometimes does not.** In the measurement it loaded on 6 of 10 prompts. In Claude Code, start your message with `/prompt-to-ship:prompt-to-ship` to be sure.
+- It can announce a check and then skip it. Ask for the report if you do not see one.
+- It lowers the chance of common mistakes. It cannot make an app secure, and it is not a professional security audit or legal advice.
 - It is instructions to an AI. The AI can fail to follow them, so check before you approve, ship or share.
 - A clean review or security result covers only what was checked.
 - Installs come from the main branch, with no tagged releases or checksums.

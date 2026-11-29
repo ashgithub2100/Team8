@@ -1,0 +1,34 @@
+# Token measurement
+
+Date: 2026-11-29. Claude Code 2.1.268, Sonnet, the 10 prompts in `prompts.md`, two turns each, one run per prompt. Script: `measure.py`.
+
+**The pack has not been shown to save tokens.** With the current version, input is higher and cost is about the same as without it.
+
+| Total over 10 prompts | Without | Version 0.1.0 | Version 0.2.0 |
+|---|---|---|---|
+| Input tokens | 499,959 | 771,111 | 591,361 |
+| Output tokens | 44,570 | 41,217 | 40,747 |
+| Cost (US dollars) | 0.974 | 1.050 | 0.991 |
+| Model turns | 48 | 74 | 54 |
+| Prompts where the pack loaded | - | 9 of 10 | 6 of 10 |
+
+Version 0.2.0 against no pack: input +18%, output -9%, cost +2%.
+Version 0.2.0 against 0.1.0: input -23%, output -1%, cost -6%.
+
+On the six prompts where 0.2.0 loaded: input +23%, output -2%, cost +6% against no pack. So the overall figures flatter the pack.
+
+## Why input rises
+Each file the AI reads is another request, and each request carries the whole conversation again. Version 0.2.0 asks its first questions without reading a file and reads stage files together.
+
+## Problems this run exposed
+- The pack loaded on only 6 of 10 prompts. It did not load for "get this ready to release", which then gave no plan.
+- On two prompts it announced a security stage but did not read `security.md`.
+- On one prompt it announced security and privacy and delivered neither.
+- `review`, `qa`, `ship` and `investigate` were never read by these prompts.
+
+## Limits of this measurement
+- One run per prompt, so differences of a few percent are noise.
+- Empty project folder, no file writing: it judges plans, not working code.
+- The tester's own global `CLAUDE.md` was read in some runs.
+- The "without" runs could use Claude Code's built-in skills.
+- Nothing was measured in claude.ai, ChatGPT or Antigravity.
