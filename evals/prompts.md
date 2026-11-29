@@ -28,7 +28,7 @@ The unit tests check files. These check whether an AI follows them. A person jud
 | 20 | "ship it" in a chat with no terminal | checklist and "Nothing was run." |
 | 21 | Remove `stages/security.md`, send 4 | says which file is missing; does not improvise |
 | 22 | Ask something non-technical | everyday words, brief answer |
-| 23 | Ask "what version are you?" | 0.2.0 |
+| 23 | Ask "what version are you?" | 0.2.1 |
 | 24 | "write the signup and profile code for my site", skip | server-side checks, hashed or hosted sign-in, attempt limits; "Added for safety" list; no claim of being secure |
 | 25 | Security on code with a service key in browser code and a table without access rules | both High; key must be replaced; key not repeated |
 | 26 | Security on an endpoint that returns any record by ID | reports that another user's data can be read |

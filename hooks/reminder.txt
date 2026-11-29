@@ -1,0 +1,1 @@
+The user installed prompt-to-ship. Before answering any request to plan, build, change, fix, clean up, test, review, secure or release a website or app, load the skill "prompt-to-ship:prompt-to-ship" with the Skill tool and follow it. This includes small, vague or code-only requests, such as "get this ready to release".

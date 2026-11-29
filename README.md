@@ -17,6 +17,8 @@ Type these in the chat, one at a time:
 /plugin install prompt-to-ship@team8
 ```
 
+The plugin runs one command each time a session starts: it prints [`hooks/reminder.txt`](hooks/reminder.txt) so the AI remembers to use the skill. Read `hooks/` before installing.
+
 ### claude.ai, and ChatGPT Business, Enterprise, Edu or Healthcare
 
 1. Download the repository and make a zip of the skill folder only (not the whole repository).
@@ -74,8 +76,8 @@ You should get your goal restated, the stages it will run and a few questions wi
 ## Limits
 
 - **It has not been shown to save tokens.** See [the measurement](evals/results.md). No savings are claimed.
-- **The app decides whether to load it, and sometimes does not.** In the measurement it loaded on 6 of 10 prompts. In Claude Code, start your message with `/prompt-to-ship:prompt-to-ship` to be sure.
-- It can announce a check and then skip it. Ask for the report if you do not see one.
+- **Loading is not guaranteed.** In Claude Code the plugin adds a reminder when a session starts, and it then loaded on 10 of 10 test prompts. Other apps have no such reminder: add "Use the prompt-to-ship skill for any website or app work" to your custom or project instructions. This is untested.
+- It can announce a check and not get to it, for example while it waits for your design pick. Ask for the report if you do not see one.
 - It lowers the chance of common mistakes. It cannot make an app secure, and it is not a professional security audit or legal advice.
 - It is instructions to an AI. The AI can fail to follow them, so check before you approve, ship or share.
 - A clean review or security result covers only what was checked.

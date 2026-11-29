@@ -53,6 +53,14 @@ class PackTest(unittest.TestCase):
         self.assertEqual([p["name"] for p in market["plugins"]], [SKILL_DIR.name])
         self.assertIn(f"{SKILL_DIR.name}@{market['name']}", read(ROOT / "README.md"))
 
+    def test_startup_reminder(self):
+        hooks = json.loads(read(ROOT / "hooks" / "hooks.json"))["hooks"]
+        command = hooks["SessionStart"][0]["hooks"][0]["command"]
+        self.assertEqual(command, 'cat "${CLAUDE_PLUGIN_ROOT}/hooks/reminder.txt"')
+        reminder = ROOT / "hooks" / "reminder.txt"
+        self.assertIn(f'"{SKILL_DIR.name}:{SKILL_DIR.name}"', read(reminder))
+        self.assertLessEqual(tokens(reminder), 100)
+
     def test_license(self):
         self.assertTrue(read(ROOT / "LICENSE").startswith("MIT License"))
 

@@ -12,7 +12,7 @@ Decisions:
 Assumptions:
 Chosen design: none yet
 Next step:
-Made with prompt-to-ship 0.2.0
+Made with prompt-to-ship 0.2.1
 ```
 
 Leave out passwords, keys and personal details. Tell the user to check the card before sharing it.

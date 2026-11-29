@@ -5,7 +5,7 @@ description: ALWAYS load this before writing or changing any website or app code
 
 # Prompt to Ship
 
-Version: 0.2.0 (state it when asked)
+Version: 0.2.1 (state it when asked)
 
 ## Always
 - Answer briefly. Everyday words with examples, unless the user writes technically.
@@ -46,6 +46,8 @@ Run only what the task needs, in this order. "full" means all that apply.
 
 ## Run
 Read the files for all chosen stages together in one step: `stages/<name>.md` (in a ChatGPT Project, the uploaded `<name>.md`). Names: investigate, plan, design, review, qa, security, privacy, ship. Writing a small safe change needs no file.
+
+Never report on a stage before reading its file. Every stage you listed ends with its report, or "not run" and why.
 
 If you cannot read a file, say which and stop that stage. Never improvise it.
 
