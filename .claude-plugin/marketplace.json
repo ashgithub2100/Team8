@@ -6,7 +6,7 @@
     {
       "name": "prompt-to-ship",
       "source": "./",
-      "description": "Turn a rough request into a plan, design options, review, security check and safe shipping."
+      "description": "Turn a rough request into a plan, designs, secure code, tests, checks and safe shipping."
     }
   ]
 }

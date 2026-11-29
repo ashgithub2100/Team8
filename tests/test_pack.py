@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "prompt-to-ship"
 ROUTER = SKILL_DIR / "SKILL.md"
-STAGES = ["plan", "design", "review", "security", "ship"]
+STAGES = ["investigate", "plan", "design", "review", "qa", "security", "privacy", "ship"]
 
 
 def read(path):
@@ -30,7 +30,8 @@ class PackTest(unittest.TestCase):
         self.assertTrue(0 < len(fields["description"]) <= 1024)
 
     def test_stage_links_match_files(self):
-        linked = set(re.findall(r"stages/(\w+)\.md", read(ROUTER)))
+        names = re.search(r"Names: ([\w, ]+)\.", read(ROUTER))
+        linked = set(names.group(1).split(", "))
         present = {p.stem for p in (SKILL_DIR / "stages").glob("*.md")}
         self.assertEqual(linked, set(STAGES))
         self.assertEqual(present, set(STAGES))
@@ -51,6 +52,14 @@ class PackTest(unittest.TestCase):
         market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
         self.assertEqual([p["name"] for p in market["plugins"]], [SKILL_DIR.name])
         self.assertIn(f"{SKILL_DIR.name}@{market['name']}", read(ROOT / "README.md"))
+
+    def test_startup_reminder(self):
+        hooks = json.loads(read(ROOT / "hooks" / "hooks.json"))["hooks"]
+        command = hooks["SessionStart"][0]["hooks"][0]["command"]
+        self.assertEqual(command, 'cat "${CLAUDE_PLUGIN_ROOT}/hooks/reminder.txt"')
+        reminder = ROOT / "hooks" / "reminder.txt"
+        self.assertIn(f'"{SKILL_DIR.name}:{SKILL_DIR.name}"', read(reminder))
+        self.assertLessEqual(tokens(reminder), 100)
 
     def test_license(self):
         self.assertTrue(read(ROOT / "LICENSE").startswith("MIT License"))

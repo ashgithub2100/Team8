@@ -3,9 +3,16 @@
 ## With access to the project and a terminal
 1. Run the project's tests.
    - A test fails: report it and stop. Do not offer to commit, push or deploy.
-   - No tests exist: say so, then continue to step 2.
+   - No tests exist: say so, then continue.
 2. Show a short summary of what changed. Flag any secret or unrelated file.
-3. List every action with its target, then ask once:
+3. Before a deploy or publish, check and report each:
+   - no secrets in the repository or in the built browser files,
+   - live settings and keys set, debug off, test accounts removed,
+   - database access rules switched on,
+   - a backup exists and you know how to restore it,
+   - how to undo this release.
+4. If security was needed and is `blocked`, say it was not checked and ask whether to go on before step 5.
+5. List every action with its target, then ask once:
 
 ```
 Tests: 12 passed
@@ -23,4 +30,4 @@ Approve these actions? (yes / no)
 - An action fails: stop, show the error, say what was and was not done.
 
 ## Without that access
-Give a short checklist and the commands to run. State plainly: "Nothing was run."
+Give a short checklist (including step 3) and the commands to run. State plainly: "Nothing was run."
