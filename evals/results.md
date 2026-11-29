@@ -2,7 +2,22 @@
 
 Date: 2026-11-29. Claude Code 2.1.268, Sonnet, the 10 prompts in `prompts.md`, two turns each, one run per prompt. Script: `measure.py`.
 
-**The pack has not been shown to save tokens.** With the current version, input is higher and cost is about the same as without it.
+**Version 0.3.0 costs about 19% less than no pack and writes about 44% less. It does not use fewer tokens in total:** input is higher, though most of it is cached and cheap.
+
+## Version 0.3.0: short replies, fewer questions
+
+| Total over 10 prompts | Without | 0.3.0 |
+|---|---|---|
+| Cost (US dollars) | 0.974 | 0.790 |
+| Output tokens | 44,570 | 25,008 |
+| Input tokens | 499,959 | 568,945 |
+| Input plus output | 544,529 | 593,953 |
+| Model turns | 48 | 52 |
+| Prompts where the pack loaded | - | 10 of 10 |
+
+Three runs of near-identical 0.3.0 drafts cost 0.800, 0.764 and 0.790; the table shows the final files. The "without" figures come from one earlier run the same day. Replies were shorter on purpose, and only a few were read for quality.
+
+## Earlier versions
 
 | Total over 10 prompts | Without | Version 0.1.0 | Version 0.2.0 |
 |---|---|---|---|

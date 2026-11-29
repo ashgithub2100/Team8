@@ -1,6 +1,6 @@
 {
   "name": "prompt-to-ship",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Turn a rough request into a plan, designs, secure code, tests, checks and safe shipping.",
   "author": { "name": "Team8" },
   "license": "MIT"

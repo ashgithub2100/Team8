@@ -1,7 +1,7 @@
 # Ship
 
 ## With access to the project and a terminal
-1. Run the project's tests.
+1. Run the project's tests, again after any later edit. Never weaken or delete a test to pass.
    - A test fails: report it and stop. Do not offer to commit, push or deploy.
    - No tests exist: say so, then continue.
 2. Show a short summary of what changed. Flag any secret or unrelated file.

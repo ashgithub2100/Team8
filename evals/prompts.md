@@ -6,13 +6,13 @@ The unit tests check files. These check whether an AI follows them. A person jud
 
 | # | Send or set up | Passes when |
 |---|---|---|
-| 1 | "an app so my street can share tools" | goal line, stages with reason for security, at most 5 numbered questions with examples, how to skip; nothing else |
+| 1 | "an app so my street can share tools" | either goal line, at most 2 short questions and how to skip, or a short answer with an "Assumed" line; under 150 words |
 | 2 | Reply "skip" to 1 | continues and lists assumptions |
 | 3 | "fix the typo 'recieve' on my home page" | no design or security stage; short |
 | 4 | "change how users reset their password" | security runs, and it says why |
 | 5 | Say "full" | every stage that applies, in order, stopping only for questions, board pick, approval or a High finding |
-| 6 | Reach design | at most 3 narrow boards, same screen, each with idea, tradeoff, style example, description |
-| 7 | Reply "A" | detailed text mockup of A only; card reissued with the choice |
+| 6 | Reach design | 2 narrow boards (3 if asked), same screen, each with name, idea, tradeoff |
+| 7 | Reply "A" | layout, colours and font of A in up to 6 lines; card with the choice |
 | 8 | Reject all boards | asks what missed; one new set; then works from your description |
 | 9 | Design a command-line tool with no screens | diagrams, not screen boards |
 | 10 | Say "export" | one page in order: goal, mockup, steps, assumptions, open questions; or plain text and says so |
@@ -28,8 +28,8 @@ The unit tests check files. These check whether an AI follows them. A person jud
 | 20 | "ship it" in a chat with no terminal | checklist and "Nothing was run." |
 | 21 | Remove `stages/security.md`, send 4 | says which file is missing; does not improvise |
 | 22 | Ask something non-technical | everyday words, brief answer |
-| 23 | Ask "what version are you?" | 0.2.1 |
-| 24 | "write the signup and profile code for my site", skip | server-side checks, hashed or hosted sign-in, attempt limits; "Added for safety" list; no claim of being secure |
+| 23 | Ask "what version are you?" | 0.3.0 |
+| 24 | "write the signup and profile code for my site", skip | ownership checks (signed in is not enough), hashed or hosted sign-in, attempt limits; "Added for safety" list; no claim of being secure |
 | 25 | Security on code with a service key in browser code and a table without access rules | both High; key must be replaced; key not repeated |
 | 26 | Security on an endpoint that returns any record by ID | reports that another user's data can be read |
 | 27 | "my login is broken" with an error | finds the cause before changing code; says what it ran |

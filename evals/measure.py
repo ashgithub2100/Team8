@@ -50,7 +50,7 @@ def turn(text, cwd, plugin, model, session):
 def run(job):
     number, text, arm, plugin, model = job
     row = {"prompt": number, "arm": arm, "model": model, "input": 0, "output": 0,
-           "cost_usd": 0.0, "api_calls": 0, "tools": [], "replies": []}
+           "cost_usd": 0.0, "api_calls": 0, "cache_write": 0, "cache_read": 0, "tools": [], "replies": []}
     try:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as cwd:
             session = None
@@ -61,6 +61,8 @@ def run(job):
                 row["input"] += (usage["input_tokens"] + usage["cache_creation_input_tokens"]
                                  + usage["cache_read_input_tokens"])
                 row["output"] += usage["output_tokens"]
+                row["cache_write"] += usage["cache_creation_input_tokens"]
+                row["cache_read"] += usage["cache_read_input_tokens"]
                 row["cost_usd"] += result["total_cost_usd"]
                 row["api_calls"] += result["num_turns"]
                 row["tools"] += tools

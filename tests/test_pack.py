@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "prompt-to-ship"
 ROUTER = SKILL_DIR / "SKILL.md"
-STAGES = ["investigate", "plan", "design", "review", "qa", "security", "privacy", "ship"]
+STAGES = ["investigate", "review", "qa", "security", "privacy", "ship", "design"]
 
 
 def read(path):
@@ -46,7 +46,7 @@ class PackTest(unittest.TestCase):
 
     def test_versions_agree(self):
         self.assertIn(f"Version: {version()}", read(ROUTER))
-        self.assertIn(f"prompt-to-ship {version()}", read(SKILL_DIR / "stages" / "plan.md"))
+        self.assertIn(f"CARD v{version()}", read(ROUTER))
 
     def test_marketplace_lists_plugin(self):
         market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
